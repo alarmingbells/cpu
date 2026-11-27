@@ -110,3 +110,66 @@ Other notes:
     -Phase difference is turbine RPM - 3600, sets rotation speed and direction of synchroscope
     -Breaker sync can only be enabled if synchroscope is top centre and +/- 10 rpm of 3600
     -Each rod is given a fuel value randomly to the player must balance rods
+
+
+LDA I $80;
+STA M $0001;
+LDA I $83;
+STA M $0003;
+LDA I $80;
+STA M $0002;
+LDA I $00;
+STA M $0004;
+STA M $0005;
+
+#Loop
+
+#RPV_LEVEL_UPD
+LDA M $0001;
+CGT M $0003;
+JSZ #RPVLVLSUB;
+LDA M $0003;
+SUB M $0001;
+TSU A;
+STA B;
+LDA M $0002;
+ADD B;
+TSU A;
+STA M $0002;
+#RPVLVLSUB
+SUB M $0003;
+TSU A;
+STA B;
+LDA M $0002;
+SUB B;
+TSU A;
+STA M $0002;
+
+//simulation
+
+#STEAM_FLOW_UPD
+LDA M $0005;
+SHL I $01;
+TSU A;
+CGT M $0001;
+JSZ #STEAMFLOWADD
+LDA M $0001;
+ADD I $03;
+TSU A;
+STA M $0001;
+#STEAMFLOWADD
+LDA M $0001;
+SUB I $02;
+TSU A;
+STA M $0001;
+
+#RODS_TEMP_UPD
+LDB I $00;
+#Loop_RT
+LDA X $0010;
+
+
+
+#EndLoop
+PSH A;
+JMP #Loop;

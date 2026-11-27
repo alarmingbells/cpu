@@ -1,6 +1,7 @@
 -d C:\Users\funlu\Desktop\cpu\TC1_8bit\Documents\stepper_test\impl\gwsynthesis\stepper_test.vg
 -p GW2AR-18-QFN88P-8
 -pn GW2AR-LV18QN88PC8/I7
+-cst C:\Users\funlu\Desktop\cpu\TC1_8bit\Documents\stepper_test\src\pins.cst
 -cfg C:\Users\funlu\Desktop\cpu\TC1_8bit\Documents\stepper_test\impl\pnr\device.cfg
 -bit
 -tr

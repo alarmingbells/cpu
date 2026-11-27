@@ -9,10 +9,10 @@
   "SubInsts" : [
    {
     "InstFile" : "C:/Users/funlu/Desktop/cpu/TC1_8bit/Documents/stepper_test/src/stepper_test.v",
-    "InstLine" : 11,
+    "InstLine" : 13,
     "InstName" : "stepper",
     "ModuleFile" : "C:/Users/funlu/Desktop/cpu/TC1_8bit/Documents/stepper_test/src/stepper_test.v",
-    "ModuleLine" : 21,
+    "ModuleLine" : 23,
     "ModuleName" : "stepper"
    }
   ]

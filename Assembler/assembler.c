@@ -13,6 +13,8 @@ unsigned char opcodeBuffer;
 bool addressIncoming = false;
 bool noOperand = false;
 
+bool comment = false;
+
 typedef struct {
     char name[128];
     int address;
@@ -350,16 +352,26 @@ int assemble(char *content) {
     int tokenIdx = 0;
 
     for (int c = 0; c < strlen(content); c++) {
-        if (!isspace((unsigned char)content[c]) && content[c] != ';') {
-            token[tokenIdx++] = content[c];
-        } else {
-            token[tokenIdx++] = '\0';
-            if (tokenIdx > 1) {
-                parseToken(token);
+        if (comment) {
+            if (content[c] == '\n') {
+                comment = false;
             }
-            tokenIdx = 0;
-            token[0] = '\0';
-        } 
+        } else {
+            if (!isspace((unsigned char)content[c]) && content[c] != ';') {
+                if (content[c] == '/' && content[c+1] == '/') {
+                    comment = true;
+                } else {
+                    token[tokenIdx++] = content[c];
+                }
+            } else {
+                token[tokenIdx++] = '\0';
+                if (tokenIdx > 1) {
+                    parseToken(token);
+                }
+                tokenIdx = 0;
+                token[0] = '\0';
+            } 
+        }
     }
 
     return 0;

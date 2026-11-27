@@ -1,59 +1,77 @@
 LDA I $80;
-STA M $0001;
-LDA I $83;
-STA M $0003;
+STA M $000A; //water level
 LDA I $80;
-STA M $0002;
-LDA I $00;
-STA M $0004;
-STA M $0005;
+STA M $000D; //fw flow
+LDA I $80; 
+STA M $000C; //steam flow
+
 
 #Loop
+LDA M $0000;
+STA M $0031; //store current sim cycle
 
-#RPV_LEVEL_UPD
-LDA M $0001;
-CGT M $0003;
-JSZ #RPVLVLSUB;
-LDA M $0003;
-SUB M $0001;
-TSU A;
-STA B;
-LDA M $0002;
-ADD B;
-TSU A;
-STA M $0002;
-#RPVLVLSUB
-SUB M $0003;
-TSU A;
-STA B;
-LDA M $0002;
-SUB B;
-TSU A;
-STA M $0002;
+//Reactor water level
 
-#STEAM_FLOW_UPD
-LDA M $0005;
-SHL I $01;
-TSU A;
-CGT M $0001;
-JSZ #STEAMFLOWADD
-LDA M $0001;
-ADD I $03;
-TSU A;
-STA M $0001;
-#STEAMFLOWADD
-LDA M $0001;
+LDA M $000C;
+CGT M $000D;
+JSZ #LevelRise;
+#LevelLower
+SUB M $000D; //subtract fw flow from steam flow
+TSU B;
+LDA M $000A;
+SUB B; //subtract the diffrence from water level
+STA M $000A;
+#LevelRaise
+LDA M $000D;
+SUB M $000C; //subtract steam flow from fw flow
+TSU B;
+LDA M $000A;
+ADD B;  //add differnece to water level
+STA M $000A;
+
+//Deaerator water level
+
+//Periods
+
+//APRM
+
+//Steam pressure
+
+//Turbine RPM
+
+//Controls
+
+LDA M $0001; //feedwater valve
+CEQ I $01;
+JSZ #FW_valve_neut;
+CEQ I $00;
+JSZ #FW_valve_open;
+//fw valve close
+LDA M $000D;
 SUB I $02;
 TSU A;
-STA M $0001;
+STA M $000D;
+#FW_valve_open
+LDA M $000D;
+ADD I $02;
+TSU A;
+STA M $000D;
+#FW_valve_neut
 
-#RODS_TEMP_UPD
-LDB I $00;
-#Loop_RT
-LDA X $0010;
+
+//OLEDs
+
+//7 Seg
+
+//Core map
+
+//Steppers
+
+//Annunciators/alarms
 
 
-
-#EndLoop
-PSH A;
-JMP #Loop;
+#wait
+LDA M $0031;
+CNE M $0000;
+JSZ #Loop;
+JMP #wait;

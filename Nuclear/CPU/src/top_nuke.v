@@ -1,8 +1,16 @@
 `timescale 1ns / 1ps
 
-module testbench;
-    reg clk;
-    reg rst_n;
+module top(
+        //TEMPORARY FOR STEPPER TEST
+        output [3:0] STEP; 
+
+        input clk;
+        input rst_n;
+
+        input raise;
+        input lower;
+    );
+
     wire [7:0] bus;
     wire [7:0] A_Dir;
     wire [7:0] B_Dir;
@@ -36,9 +44,11 @@ module testbench;
 
     wire halt;
 
-    reg [7:0] rom [0:65535];
+    wire [7:0] level;
 
-    reg [15:0] cycle;
+    reg [7:0] ram [0:65535];
+
+    reg [24:0] cycle;
 
     ALU ALU (
         .clk(clk),
@@ -116,40 +126,26 @@ module testbench;
         .ALU_MMU_wait(ALU_MMU_wait)
     );
 
-    assign data_ext = (rW) ? rom[addr_ext] : 8'bZ;
+    assign data_ext = (rW) ? ram[addr_ext] : 8'bZ;
+    assign level = ram[16'h0001];
 
-    always begin
-        #10 clk = ~clk; 
-        if (clk == 1) begin
-            cycle = cycle + 1;
-            if (!rW) begin
-                rom[addr_ext] <= data_ext;
-                $display("Cycle #%d: Write to address %x: %x", cycle, addr_ext, data_ext);
-            end
-            if (cycle >= 10000) begin
-                $display("Cycle #%d: Too many cycles, timed out", cycle);
-                $finish;
-            end
+    always @(posedge clk) begin
+        if (!rW) begin
+            ram[addr_ext] <= data_ext;
+        end
+        cycle <= cycle + 25'd1;
+
+        //TEMPORARY FOR STEPPER TEST
+        ram[4'h0001] <= (raise) ? 8'h02 : (lower) ? 8'h00 : 8'h01;
+
+        if (cycle > 25'd27_000_000) begin
+            cycle <= 0;
+            ram[16'h0000] <= (ram[16'h0000] == 8'h00) ? 8'h01 : 8'h00;
         end
     end
 
     initial begin
-        $readmemh("test_rom.txt", rom);
-
-        clk = 0;
-        rst_n = 0;
-        cycle = 0;
-        
-        $dumpfile("testbench_waveform.vcd");
-        $dumpvars(0, testbench);
-
-        #30 rst_n = 1;
-
-        wait(halt == 1)
-
-        #20;
-
-        $finish;
+        $readmemh("rom.txt", ram);
     end
 
 endmodule

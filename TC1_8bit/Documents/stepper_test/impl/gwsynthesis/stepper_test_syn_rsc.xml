@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Module name="top" T_Register="21(0)" T_Alu="15(0)" T_Lut="14(0)">
- <SubModule name="stepper" Register="21" Alu="15" Lut="14" T_Register="21(21)" T_Alu="15(15)" T_Lut="14(14)"/>
+<Module name="top" T_Register="45(0)" T_Alu="27(0)" T_Lut="43(0)">
+ <SubModule name="stepper" Register="45" Alu="27" Lut="43" T_Register="45(45)" T_Alu="27(27)" T_Lut="43(43)"/>
 </Module>
