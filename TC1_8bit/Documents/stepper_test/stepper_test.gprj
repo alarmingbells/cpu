@@ -5,7 +5,12 @@
     <Version>5</Version>
     <Device name="GW2AR-18" pn="GW2AR-LV18QN88PC8/I7">gw2ar18-018</Device>
     <FileList>
-        <File path="src/stepper_test.v" type="file.verilog" enable="1"/>
+        <File path="src/alu.v" type="file.verilog" enable="1"/>
+        <File path="src/cu.v" type="file.verilog" enable="1"/>
+        <File path="src/mmu.v" type="file.verilog" enable="1"/>
+        <File path="src/registers.v" type="file.verilog" enable="1"/>
+        <File path="src/stepper.v" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
         <File path="src/pins.cst" type="file.cst" enable="1"/>
     </FileList>
 </Project>

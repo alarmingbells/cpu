@@ -20,6 +20,7 @@ SUB M $000D; //subtract fw flow from steam flow
 TSU B;
 LDA M $000A;
 SUB B; //subtract the diffrence from water level
+TSU A;
 STA M $000A;
 #LevelRaise
 LDA M $000D;
@@ -27,9 +28,10 @@ SUB M $000C; //subtract steam flow from fw flow
 TSU B;
 LDA M $000A;
 ADD B;  //add differnece to water level
+TSU A;
 STA M $000A;
 
-//Deaerator water level
+//Condenser pressure
 
 //Periods
 
@@ -38,6 +40,17 @@ STA M $000A;
 //Steam pressure
 
 //Turbine RPM
+
+//OLEDs
+
+//7 Seg
+
+//Core map
+
+//Steppers
+
+//Annunciators/alarms
+
 
 //Controls
 
@@ -57,18 +70,6 @@ ADD I $02;
 TSU A;
 STA M $000D;
 #FW_valve_neut
-
-
-//OLEDs
-
-//7 Seg
-
-//Core map
-
-//Steppers
-
-//Annunciators/alarms
-
 
 #wait
 LDA M $0031;

@@ -6,7 +6,7 @@
 #include <windows.h>
 
 char bytes[32768];
-int bytesPos = 0; 
+int bytesPos = 0;
 
 int state = 0;
 unsigned char opcodeBuffer;

@@ -1,8 +1,8 @@
 module stepper(
         input clk,
-        input rst_n,
+        input rst,
 
-        input [8:0] level,
+        input [7:0] level,
 
         output reg [3:0] step
     );
@@ -11,27 +11,17 @@ module stepper(
 
     reg [7:0] actual;
 
+    reg [11:0] homing_demand;
+
     reg [11:0] demand_raise;
     reg [11:0] demand_lower;
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             divider <= divider + 16'd1;
             if (divider > 17'd89999) begin
                 if (demand_raise > 12'd0) begin
                     if (demand_lower == 12'd0) begin
-                        case (step)
-                            4'b0001: step <= 4'b0010;
-                            4'b0010: step <= 4'b0100;
-                            4'b0100: step <= 4'b1000;
-                            4'b1000: step <= 4'b0001;
-                            default: step <= 4'b0001;
-                        endcase
-                    end
-                    demand_raise = demand_raise - 12'd1;
-                end
-                if (demand_lower > 12'd0) begin
-                    if (demand_raise == 12'd0) begin
                         case (step)
                             4'b0001: step <= 4'b1000;
                             4'b0010: step <= 4'b0001;
@@ -40,32 +30,57 @@ module stepper(
                             default: step <= 4'b0001;
                         endcase
                     end
+                    demand_raise = demand_raise - 12'd1;
+                end
+                if (homing_demand > 12'd0) begin
+                    case (step)
+                        4'b0001: step <= 4'b1000;
+                        4'b0010: step <= 4'b0001;
+                        4'b0100: step <= 4'b0010;
+                        4'b1000: step <= 4'b0100;
+                        default: step <= 4'b0001;
+                    endcase
+                    homing_demand = homing_demand - 12'd1;
+                end
+                if (demand_lower > 12'd0) begin
+                    if (demand_raise == 12'd0) begin
+                        case (step)
+                            4'b0001: step <= 4'b0010;
+                            4'b0010: step <= 4'b0100;
+                            4'b0100: step <= 4'b1000;
+                            4'b1000: step <= 4'b0001;
+                            default: step <= 4'b0001;
+                        endcase
+                    end
                     demand_lower = demand_lower - 12'd1;
                 end
                 divider <= 16'd0;
             end
-            if (level < actual) begin
-                demand_lower <= ((actual - level) << 3) + ((actual - level) << 1);
-                actual <= level;
-            end else if (level > actual) begin
-                demand_raise <= ((level - actual) << 3) + ((level - actual) << 1);
-                actual <= level;
+            if (homing_demand == 12'd0) begin
+                if (level < actual) begin
+                    demand_lower <= ((actual - level) << 3) + ((actual - level) << 1);
+                    actual <= level;
+                end else if (level > actual) begin
+                    demand_raise <= ((level - actual) << 3) + ((level - actual) << 1);
+                    actual <= level;
+                end
             end
         end else begin
             divider <= 17'd0;
-            actual <= 8'd0;
+            actual <= 8'hFF;
+
+            homing_demand <= 12'hFFF;
 
             demand_raise <= 12'd0;
             demand_lower <= 12'd0;
             step <= 4'd0;
         end
     end
-
 endmodule
 
 module stepper_cont(
         input clk,
-        input rst_n,
+        input rst,
 
         input [8:0] speed,
 
@@ -76,7 +91,7 @@ module stepper_cont(
     reg [22:0] speedClock;
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (speed > 8'h80) begin
                 case (speed - 8'h80)
                     0:      speedClock = 23'd0;

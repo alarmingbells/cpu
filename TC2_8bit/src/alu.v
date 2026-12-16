@@ -1,6 +1,6 @@
 module ALU (
         input clk,
-        input rst_n,
+        input rst,
 
         inout [7:0] bus,
 
@@ -26,7 +26,7 @@ module ALU (
     assign S_Dir_ALU = (S_L_ALU) ? sum : 8'bZ;
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (ALU_Ctrl != 4'b0000) begin 
                 ALU_Ctrl_L <= ALU_Ctrl;
                 bus_L <= bus;
@@ -42,7 +42,7 @@ module ALU (
     end
 
     always @(negedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (ALU_Ctrl_L != 4'b0000) begin
                 if (wait_for_bus) begin
                     case (ALU_Ctrl_L)
@@ -101,7 +101,7 @@ endmodule
 
 module PCmover (
         input clk,
-        input rst_n,
+        input rst,
 
         input [7:0] bus,
         inout [15:0] PC_Dir,
@@ -120,7 +120,7 @@ module PCmover (
     assign PC_Dir = (PC_Dir_L) ? PC_upd : 16'bZ;
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (JMP_Ctrl != 4'b0000) begin
                 case (JMP_Ctrl)
                     4'b0001 : address[7:0] <= bus; //load low byte of addr
@@ -135,7 +135,7 @@ module PCmover (
     end
 
     always @(negedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (JMP_Ctrl_L != 4'b0000) begin
                 case (JMP_Ctrl_L)
                     4'b0011 : begin //jump unconditionally

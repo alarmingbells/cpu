@@ -1,6 +1,6 @@
 module MMU (
         input clk,
-        input rst_n,
+        input rst,
 
         inout [7:0] bus,
 
@@ -39,7 +39,7 @@ module MMU (
     assign rW = read ? 1'b1 : (write ? 1'b0 : 1'bZ);
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (write_L) begin
                 write_L <= 0;
                 if (indexed) begin
@@ -126,7 +126,7 @@ module MMU (
     end
 
     always @(negedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             if (write_L) begin
                 write_bus_L <= bus;
             end else begin

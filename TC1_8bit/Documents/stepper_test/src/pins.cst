@@ -6,7 +6,7 @@ IO_LOC "step[2]" 26;
 IO_LOC "step[3]" 86;
 IO_LOC "raise" 49;
 IO_LOC "lower" 27;
-IO_LOC "rst_n" 48;
+IO_LOC "rst" 48;
 
 
 IO_PORT "step[0]" IO_TYPE=LVCMOS33;
@@ -15,4 +15,4 @@ IO_PORT "step[2]" IO_TYPE=LVCMOS33;
 IO_PORT "step[3]" IO_TYPE=LVCMOS33;
 IO_PORT "raise" IO_TYPE=LVCMOS33;
 IO_PORT "lower" IO_TYPE=LVCMOS33;
-IO_PORT "rst_n" IO_TYPE=LVCMOS33;
+IO_PORT "rst" IO_TYPE=LVCMOS33;

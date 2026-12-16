@@ -79,7 +79,7 @@ table.detail_table th.label {  min-width: 8%; width: 8%; }
 </tr>
 <tr>
 <td class="label">Created Time</td>
-<td>Sat Nov 21 00:24:50 2026
+<td>Mon Dec 14 20:07:45 2026
 </td>
 </tr>
 <tr>
@@ -93,24 +93,24 @@ table.detail_table th.label {  min-width: 8%; width: 8%; }
 <tr>
 <td class="label">Place & Route Process</td>
 <td>Running placement:
-   Placement Phase 0: CPU time = 0h 0m 0.013s, Elapsed time = 0h 0m 0.013s
-   Placement Phase 1: CPU time = 0h 0m 0.167s, Elapsed time = 0h 0m 0.168s
-   Placement Phase 2: CPU time = 0h 0m 0.002s, Elapsed time = 0h 0m 0.002s
-   Placement Phase 3: CPU time = 0h 0m 0.474s, Elapsed time = 0h 0m 0.474s
-   Total Placement: CPU time = 0h 0m 0.656s, Elapsed time = 0h 0m 0.657s
+   Placement Phase 0: CPU time = 0h 0m 0.031s, Elapsed time = 0h 0m 0.032s
+   Placement Phase 1: CPU time = 0h 0m 0.165s, Elapsed time = 0h 0m 0.166s
+   Placement Phase 2: CPU time = 0h 0m 0.085s, Elapsed time = 0h 0m 0.086s
+   Placement Phase 3: CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s
+   Total Placement: CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s
 Running routing:
    Routing Phase 0: CPU time = 0h 0m 0s, Elapsed time = 0h 0m 0s
-   Routing Phase 1: CPU time = 0h 0m 0.092s, Elapsed time = 0h 0m 0.092s
-   Routing Phase 2: CPU time = 0h 0m 0.121s, Elapsed time = 0h 0m 0.121s
+   Routing Phase 1: CPU time = 0h 0m 0.097s, Elapsed time = 0h 0m 0.097s
+   Routing Phase 2: CPU time = 0h 0m 1s, Elapsed time = 0h 0m 1s
    Routing Phase 3: CPU time = 0h 0m 0s, Elapsed time = 0h 0m 0s
-   Total Routing: CPU time = 0h 0m 0.213s, Elapsed time = 0h 0m 0.213s
+   Total Routing: CPU time = 0h 0m 1s, Elapsed time = 0h 0m 1s
 Generate output files:
    CPU time = 0h 0m 1s, Elapsed time = 0h 0m 1s
 </td>
 </tr>
 <tr>
 <td class="label">Total Time and Memory Usage</td>
-<td>CPU time = 0h 0m 2s, Elapsed time = 0h 0m 2s, Peak memory usage = 501MB</td>
+<td>CPU time = 0h 0m 5s, Elapsed time = 0h 0m 5s, Peak memory usage = 517MB</td>
 </tr>
 </table>
 <br/>
@@ -125,23 +125,23 @@ Generate output files:
 </tr>
 <tr>
 <td class="label">Logic</td>
-<td>71/20736</td>
-<td><1%</td>
+<td>1104/20736</td>
+<td>6%</td>
 </tr>
 <tr>
 <td class="label">&nbsp &nbsp --LUT,ALU,ROM16</td>
-<td>71(42 LUT, 29 ALU, 0 ROM16)</td>
+<td>912(759 LUT, 153 ALU, 0 ROM16)</td>
 <td>-</td>
 </tr>
 <tr>
 <td class="label">&nbsp &nbsp --SSRAM(RAM16)</td>
-<td>0</td>
+<td>32</td>
 <td>-</td>
 </tr>
 <tr>
 <td class="label">Register</td>
-<td>45/15750</td>
-<td><1%</td>
+<td>251/15750</td>
+<td>2%</td>
 </tr>
 <tr>
 <td class="label">&nbsp &nbsp --Logic Register as Latch</td>
@@ -150,8 +150,8 @@ Generate output files:
 </tr>
 <tr>
 <td class="label">&nbsp &nbsp --Logic Register as FF</td>
-<td>45/15552</td>
-<td><1%</td>
+<td>251/15552</td>
+<td>2%</td>
 </tr>
 <tr>
 <td class="label">&nbsp &nbsp --I/O Register as Latch</td>
@@ -165,8 +165,8 @@ Generate output files:
 </tr>
 <tr>
 <td class="label">CLS</td>
-<td>41/10368</td>
-<td><1%</td>
+<td>672/10368</td>
+<td>7%</td>
 </tr>
 <tr>
 <td class="label">I/O Port</td>
@@ -248,8 +248,8 @@ Generate output files:
 </tr>
 <tr>
 <td class="label">LW</td>
-<td>0/8</td>
-<td>0%</td>
+<td>1/8</td>
+<td>13%</td>
 </tr>
 <tr>
 <td class="label">GCLK_PIN</td>
@@ -269,6 +269,11 @@ Generate output files:
 <td class="label">clk_d</td>
 <td>PRIMARY</td>
 <td> TR TL BR BL</td>
+</tr>
+<tr>
+<td class="label">rst_d</td>
+<td>LW</td>
+<td> -</td>
 </tr>
 </table>
 <br/>
@@ -313,7 +318,7 @@ Generate output files:
 <td>1.8</td>
 </tr>
 <tr>
-<td class="label">rst_n</td>
+<td class="label">rst</td>
 <td>-</td>
 <td>48/3</td>
 <td>Y</td>
@@ -2015,7 +2020,7 @@ Generate output files:
 </tr>
 <tr>
 <td class="label">48/3</td>
-<td>rst_n</td>
+<td>rst</td>
 <td>in</td>
 <td>IOR49[B]</td>
 <td>-</td>

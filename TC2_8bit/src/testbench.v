@@ -2,7 +2,7 @@
 
 module testbench;
     reg clk;
-    reg rst_n;
+    reg rst;
     wire [7:0] bus;
     wire [7:0] A_Dir;
     wire [7:0] B_Dir;
@@ -42,7 +42,7 @@ module testbench;
 
     ALU ALU (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst(rst),
         .bus(bus),
         .A_Dir(A_Dir),
         .S_Dir_ALU(S_Dir_ALU),
@@ -53,7 +53,7 @@ module testbench;
 
     registers registers (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst(rst),
         .bus(bus),
         .A_E(A_E),
         .B_E(B_E),
@@ -76,7 +76,7 @@ module testbench;
 
     PCmover PCmover (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst(rst),
         .bus(bus),
         .PC_Dir(PC_Dir),
         .PC_Dir_L(PC_Dir_L),
@@ -86,7 +86,7 @@ module testbench;
 
     MMU MMU (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst(rst),
         .bus(bus),
         .B_Dir(B_Dir),
         .MMU_Ctrl(MMU_Ctrl),
@@ -100,7 +100,7 @@ module testbench;
 
     CU CU (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst(rst),
         .bus(bus),
         .PC_inc(PC_inc),
         .ALU_Ctrl(ALU_Ctrl),
@@ -137,13 +137,13 @@ module testbench;
         $readmemh("test_rom.txt", rom);
 
         clk = 0;
-        rst_n = 0;
+        rst = 0;
         cycle = 0;
         
         $dumpfile("testbench_waveform.vcd");
         $dumpvars(0, testbench);
 
-        #30 rst_n = 1;
+        #30 rst = 1;
 
         wait(halt == 1)
 

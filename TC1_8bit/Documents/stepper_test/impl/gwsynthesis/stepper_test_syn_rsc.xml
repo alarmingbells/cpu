@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Module name="top" T_Register="45(0)" T_Alu="27(0)" T_Lut="43(0)">
- <SubModule name="stepper" Register="45" Alu="27" Lut="43" T_Register="45(45)" T_Alu="27(27)" T_Lut="43(43)"/>
+<Module name="top" Register="34" Alu="24" Lut="85" Ssram="32" T_Register="251(34)" T_Alu="133(24)" T_Lut="761(85)" T_Ssram="32(32)">
+ <SubModule name="ALU" Register="22" Alu="78" Lut="241" T_Register="22(22)" T_Alu="78(78)" T_Lut="241(241)"/>
+ <SubModule name="registers" Register="51" Lut="52" T_Register="51(51)" T_Lut="52(52)"/>
+ <SubModule name="PCmover" Register="37" Lut="24" T_Register="37(37)" T_Lut="24(24)"/>
+ <SubModule name="MMU" Register="56" Alu="31" Lut="215" T_Register="56(56)" T_Alu="31(31)" T_Lut="215(215)"/>
+ <SubModule name="CU" Register="51" Lut="144" T_Register="51(51)" T_Lut="144(144)"/>
 </Module>

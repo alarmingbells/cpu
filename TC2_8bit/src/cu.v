@@ -1,6 +1,6 @@
 module CU (
         input clk,
-        input rst_n,
+        input rst,
 
         inout [7:0] bus,
 
@@ -31,6 +31,8 @@ module CU (
     reg operand;
     reg [7:0] operand_buffer;
 
+    reg interrupt_req;
+
     reg [7:0] instruction;
 
     reg bus_enable;
@@ -39,7 +41,7 @@ module CU (
     assign bus = (bus_enable) ? out : 8'bZ;
 
     always @(negedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             ALU_Ctrl = 4'd0;
             JMP_Ctrl = 4'd0;
             MMU_Ctrl = 4'd0;
@@ -301,9 +303,4 @@ module CU (
             PC_inc <= 0;
         end
     end
-
-    always @(posedge rst_n) begin
-    
-    end
-
 endmodule

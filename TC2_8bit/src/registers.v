@@ -1,6 +1,6 @@
 module registers (
         input clk,
-        input rst_n, 
+        input rst, 
 
         inout [7:0] bus,
 
@@ -11,7 +11,6 @@ module registers (
         input B_L,
         input S_L_ALU,
         input PC_Dir_L,
-        input SP_L,
         input SP_E,
 
         input PC_inc,
@@ -50,7 +49,7 @@ module registers (
     assign SP_Dir = SP;
 
     always @(negedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             A <= (A_L_ready) ? bus : A;
             B <= (B_L_ready) ? bus : B;
             S <= (S_L_ready) ? S_Dir_ALU : S;
@@ -62,7 +61,7 @@ module registers (
     end
 
     always @(posedge clk) begin
-        if (rst_n) begin
+        if (rst) begin
             A_L_ready <= A_L;
             B_L_ready <= B_L;
             S_L_ready <= S_L_ALU;
@@ -77,7 +76,7 @@ module registers (
                 SP <= SP + 1;
             end
         end else begin
-            PC <= 16'd0;
+            PC <= 16'h0000;
             SP <= 8'hFF;
 
             A_L_ready <= 0;

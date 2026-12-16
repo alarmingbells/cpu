@@ -19,32 +19,32 @@ Audio circuit
 	Mixer 
 
 Memory map:
-0000: Simulation tick
+1000: Simulation tick
 
-0001: Feedwater valve
-0002: Condensate valve
-0003: Rod lever
-0004: SCRAM
-0005: Sync switch
-0006: Sync light
-0007: Bypass valve
-0008: Control valve
-0009: Selected rod
+1001: Feedwater valve
+1002: Condensate valve
+1003: Rod lever
+1004: SCRAM
+1005: Sync switch
+1006: Sync light
+1007: Bypass valve
+1008: Control valve
+1009: Selected rod
 
-000A: Reactor level
-000B: Deaerator level
-000C: Steam flow
-000D: Feedwater flow
-000E: Condensate flow
-000F: Steam pressure
-0010: Bypass
-0011: Control
-0012: Frequency
-0013: APR
-0014: Local period A
-0015: Local period B
-0016: Local period C
-0017: Local period D
-0018 - 0024: Rod positions
-0025 - 0030: Rod reactivity
-
+100A: Reactor level
+100B: Deaerator level
+100C: Steam flow
+100D: Feedwater flow
+100E: Condensate flow
+100F: Steam pressure
+1010: Bypass
+1011: Control
+1012: Frequency
+1013: APR
+1014: Local period A
+1015: Local period B
+1016: Local period C
+1017: Local period D
+1018 - 0024: Rod positions
+1025 - 0030: Rod reactivity
+1031: Temp sim cycle
