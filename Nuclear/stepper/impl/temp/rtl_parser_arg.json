@@ -1,0 +1,37 @@
+{
+ "Device" : "GW2AR-18",
+ "Files" : [
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/alu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/cu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/mmu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/registers.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/stepper.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/src/top.v",
+   "Type" : "verilog"
+  }
+ ],
+ "IncludePath" : [
+
+ ],
+ "LoopLimit" : 2000,
+ "ResultFile" : "C:/Users/funlu/Desktop/cpu/Nuclear/stepper/impl/temp/rtl_parser.result",
+ "Top" : "top",
+ "VerilogStd" : "verilog_2001",
+ "VhdlStd" : "vhdl_93"
+}
